@@ -1,0 +1,623 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1a0a2e 0%, #2d1b69 25%, #4c1d95 50%, #2d1b69 75%, #1a0a2e 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Madara Animated Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(139, 69, 19, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 69, 19, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(139, 69, 19, 0.2) 0%, transparent 50%);
+    animation: madaraGlow 8s ease-in-out infinite;
+    z-index: -1;
+}
+
+/* Floating particles effect */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, rgba(139, 69, 19, 0.8), transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(139, 69, 19, 0.6), transparent),
+        radial-gradient(1px 1px at 90px 40px, rgba(139, 69, 19, 0.7), transparent),
+        radial-gradient(1px 1px at 130px 80px, rgba(139, 69, 19, 0.5), transparent),
+        radial-gradient(2px 2px at 160px 30px, rgba(139, 69, 19, 0.8), transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: madaraFloat 20s linear infinite;
+    z-index: -1;
+}
+
+/* Floating SmiteSMP Text */
+.floating-text {
+    position: fixed;
+    top: 20%;
+    right: 10%;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #a855f7;
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.8);
+    z-index: 1;
+    animation: floatText 8s ease-in-out infinite;
+    pointer-events: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+@keyframes floatText {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.8;
+    }
+    25% {
+        transform: translate(-30px, -20px) rotate(2deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-60px, 10px) rotate(-1deg);
+        opacity: 0.9;
+    }
+    75% {
+        transform: translate(-30px, 30px) rotate(1deg);
+        opacity: 1;
+    }
+}
+
+/* Big Rinnegan Background */
+.rinnegan-bg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    z-index: -2;
+    opacity: 0.3;
+}
+
+.rinnegan-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        /* Purple background */
+        radial-gradient(circle at center, #8b5cf6 0%, #7c3aed 30%, #6d28d9 60%, #5b21b6 100%),
+        /* Outer black ring */
+        radial-gradient(circle at center, transparent 0%, transparent 70%, #000000 70%, #000000 75%, transparent 75%),
+        /* Middle black ring */
+        radial-gradient(circle at center, transparent 0%, transparent 55%, #000000 55%, #000000 60%, transparent 60%),
+        /* Inner black ring */
+        radial-gradient(circle at center, transparent 0%, transparent 40%, #000000 40%, #000000 45%, transparent 45%),
+        /* Center black pupil */
+        radial-gradient(circle at center, #000000 0%, #000000 20%, transparent 20%);
+    border-radius: 50%;
+    animation: rinneganRotate 40s linear infinite;
+}
+
+.rinnegan-bg::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: 
+        /* 6 Tomoe on inner ring */
+        conic-gradient(from 0deg, 
+            transparent 0deg, transparent 30deg,
+            #000000 30deg, #000000 60deg,
+            transparent 60deg, transparent 90deg,
+            #000000 90deg, #000000 120deg,
+            transparent 120deg, transparent 150deg,
+            #000000 150deg, #000000 180deg,
+            transparent 180deg, transparent 210deg,
+            #000000 210deg, #000000 240deg,
+            transparent 240deg, transparent 270deg,
+            #000000 270deg, #000000 300deg,
+            transparent 300deg, transparent 330deg,
+            #000000 330deg, #000000 360deg
+        );
+    border-radius: 50%;
+    animation: rinneganRotate 30s linear infinite reverse;
+}
+
+/* White highlight */
+.rinnegan-bg::before {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 25%;
+    width: 60px;
+    height: 30px;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+@keyframes rinneganRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+@keyframes madaraGlow {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes madaraFloat {
+    0% {
+        transform: translateY(0px);
+    }
+    100% {
+        transform: translateY(-100px);
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    margin-bottom: 40px;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.profile-image {
+    margin-bottom: 30px;
+}
+
+.profile-image img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 4px solid #8b5cf6;
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-image img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.8);
+}
+
+.name {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #8b5cf6, #a855f7, #8b5cf6);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite;
+    text-shadow: 0 0 30px rgba(139, 92, 246, 0.8);
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.tagline {
+    font-size: 1.3rem;
+    color: #a855f7;
+    margin-bottom: 20px;
+    font-weight: 500;
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+}
+
+.bio {
+    font-size: 1.1rem;
+    color: #b8c5d6;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* Social Links Section */
+.social-links {
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 40px;
+}
+
+.social-links h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.social-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid transparent;
+    border-radius: 15px;
+    text-decoration: none;
+    color: #ffffff;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.social-link:hover {
+    transform: translateY(-5px);
+    border-color: #00d4ff;
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.social-link i {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.social-link:hover i {
+    transform: scale(1.1);
+}
+
+.social-link span {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Social link specific colors */
+.discord:hover {
+    border-color: #7289da;
+    box-shadow: 0 10px 30px rgba(114, 137, 218, 0.3);
+    background: rgba(114, 137, 218, 0.1);
+}
+
+.discord-server:hover {
+    border-color: #5865f2;
+    box-shadow: 0 10px 30px rgba(88, 101, 242, 0.3);
+    background: rgba(88, 101, 242, 0.1);
+}
+
+.tiktok:hover {
+    border-color: #ff0050;
+    box-shadow: 0 10px 30px rgba(255, 0, 80, 0.3);
+    background: rgba(255, 0, 80, 0.1);
+}
+
+.steam:hover {
+    border-color: #171a21;
+    box-shadow: 0 10px 30px rgba(23, 26, 33, 0.3);
+    background: rgba(23, 26, 33, 0.1);
+}
+
+.smitesmp:hover {
+    border-color: #5865f2;
+    box-shadow: 0 10px 30px rgba(88, 101, 242, 0.3);
+    background: rgba(88, 101, 242, 0.1);
+}
+
+.instagram:hover {
+    border-color: #e4405f;
+    box-shadow: 0 10px 30px rgba(228, 64, 95, 0.3);
+    background: rgba(228, 64, 95, 0.1);
+}
+
+.twitter:hover {
+    border-color: #1da1f2;
+    box-shadow: 0 10px 30px rgba(29, 161, 242, 0.3);
+    background: rgba(29, 161, 242, 0.1);
+}
+
+.youtube:hover {
+    border-color: #ff0000;
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.twitch:hover {
+    border-color: #9146ff;
+    box-shadow: 0 10px 30px rgba(145, 70, 255, 0.3);
+    background: rgba(145, 70, 255, 0.1);
+}
+
+/* About Section */
+.about {
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 40px;
+}
+
+.about h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-content p {
+    font-size: 1.1rem;
+    color: #b8c5d6;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+/* Contact Section */
+.contact {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.contact h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+.contact p {
+    font-size: 1.1rem;
+    color: #b8c5d6;
+    margin-bottom: 30px;
+}
+
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    background: linear-gradient(45deg, #00d4ff, #4ecdc4);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+}
+
+.contact-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+}
+
+/* Sharingan Profile Picture */
+.sharingan {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.eye {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(45deg, #8B0000, #DC143C);
+    border-radius: 50%;
+    position: relative;
+    border: 8px solid #000;
+    box-shadow: 0 0 20px rgba(220, 20, 60, 0.6);
+}
+
+.tomoe {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: #000;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform-origin: 0 0;
+}
+
+.tomoe1 {
+    transform: translate(-50%, -50%) rotate(0deg) translateY(-45px);
+}
+
+.tomoe2 {
+    transform: translate(-50%, -50%) rotate(120deg) translateY(-45px);
+}
+
+.tomoe3 {
+    transform: translate(-50%, -50%) rotate(240deg) translateY(-45px);
+}
+
+.tomoe::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #000;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Madara Logo Profile Picture */
+.madara-logo {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, #8B0000, #DC143C, #8B0000);
+    color: #fff;
+    font-size: 28px;
+    font-weight: 900;
+    font-family: 'Arial Black', 'Helvetica Bold', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 3px solid #000;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+    box-shadow: 
+        0 0 30px rgba(220, 20, 60, 0.6),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+    letter-spacing: 3px;
+    text-align: center;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.madara-logo::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .name {
+        font-size: 2.5rem;
+    }
+    
+    .tagline {
+        font-size: 1.1rem;
+    }
+    
+    .bio {
+        font-size: 1rem;
+    }
+    
+    .social-links h2,
+    .about h2,
+    .contact h2 {
+        font-size: 2rem;
+    }
+    
+    .links-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+    }
+    
+    .social-link {
+        padding: 20px 15px;
+    }
+    
+    .social-link i {
+        font-size: 2rem;
+    }
+    
+    .social-link span {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .hero {
+        padding: 40px 15px;
+    }
+    
+    .profile-image img {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .name {
+        font-size: 2rem;
+    }
+    
+    .links-grid {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+    }
+}
+
+/* Discord Contact Button */
+.discord-contact {
+    background: linear-gradient(135deg, #5865F2, #4752C4);
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);
+}
+
+.discord-contact:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(88, 101, 242, 0.4);
+    background: linear-gradient(135deg, #4752C4, #5865F2);
+}
+
+.discord-contact i {
+    font-size: 20px;
+}
